@@ -95,6 +95,30 @@ crisp operators                   # List all operators
 crisp website                     # Show website info
 ```
 
+## JSON mode
+
+Add `--json` before any command for structured JSON output (for AI agents, scripts, or piping):
+
+```bash
+crisp --json list                 # Array of conversation objects
+crisp --json search "refund"      # Array of matching conversations
+crisp --json chat <session_id>    # { session_id, meta, messages }
+crisp --json show <session_id>    # Full conversation object
+crisp --json meta <session_id>    # Full metadata object
+crisp --json reply <id> "msg"     # { session_id, fingerprint, status }
+crisp --json note <id> "msg"      # { session_id, fingerprint, status }
+crisp --json resolve <id>         # { session_id, state }
+crisp --json operators            # Array of operator objects
+crisp --json website              # Website object
+```
+
+Pipe to `jq`, `python3`, or any tool:
+
+```bash
+crisp --json list | jq '.[].meta.nickname'
+crisp --json chat <id> | jq '.messages[] | select(.type == "note")'
+```
+
 ## Session ID shortcuts
 
 You don't need to type full UUIDs. Use the prefix shown in `list` output:
