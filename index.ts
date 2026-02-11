@@ -22,7 +22,8 @@ import { websiteCmd } from "./src/commands/website.ts";
 const program = new Command()
   .name("crisp")
   .description("CLI for Crisp customer messaging")
-  .version("1.0.0");
+  .version("1.0.0")
+  .option("--json", "Output as JSON (for AI/scripting)");
 
 // Config
 program.addCommand(configCmd);

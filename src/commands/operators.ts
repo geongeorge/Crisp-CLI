@@ -1,11 +1,13 @@
 import { Command } from "commander";
 import chalk from "chalk";
 import * as api from "../lib/api.ts";
+import { isJson, json } from "../lib/output.ts";
 
 export const operatorsCmd = new Command("operators")
   .description("List operators on the website")
-  .action(async () => {
+  .action(async function (this: Command) {
     const ops = await api.listOperators();
+    if (isJson(this)) return json(ops);
     if (!ops.length) {
       console.log(chalk.dim("No operators found."));
       return;
